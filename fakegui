@@ -1,0 +1,126 @@
+-- Place this LocalScript inside StarterGui
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Screen GUI (Top layer)
+local screenGui = Instance.new("ScreenGui")
+screenGui.IgnoreGuiInset = true -- Covers whole screen
+screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Global
+screenGui.DisplayOrder = 999999
+screenGui.Parent = playerGui
+screenGui.ResetOnSpawn = false
+
+-- Main Frame (full black background)
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(1, 0, 1, 0)
+mainFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+mainFrame.BorderSizePixel = 0
+mainFrame.ZIndex = 10
+mainFrame.Parent = screenGui
+
+-- Title
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0.15, 0)
+title.Position = UDim2.new(0, 0, 0.05, 0)
+title.BackgroundTransparency = 1
+title.Text = "Grow a Garden Dark GUI"
+title.TextColor3 = Color3.fromRGB(255, 215, 0)
+title.TextScaled = true
+title.Font = Enum.Font.GothamBold
+title.ZIndex = 11
+title.Parent = mainFrame
+
+-- Description
+local description = Instance.new("TextLabel")
+description.Size = UDim2.new(1, 0, 0.1, 0)
+description.Position = UDim2.new(0, 0, 0.20, 0)
+description.BackgroundTransparency = 1
+description.Text = "GUI Features is loading, please wait until it finish."
+description.TextColor3 = Color3.fromRGB(255, 215, 0)
+description.TextScaled = true
+description.Font = Enum.Font.Gotham
+description.ZIndex = 11
+description.Parent = mainFrame
+
+-- Loading bar background
+local loadingBarBg = Instance.new("Frame")
+loadingBarBg.Size = UDim2.new(0.6, 0, 0.05, 0)
+loadingBarBg.Position = UDim2.new(0.2, 0, 0.5, 0)
+loadingBarBg.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+loadingBarBg.BorderSizePixel = 0
+loadingBarBg.ZIndex = 11
+loadingBarBg.Parent = mainFrame
+
+-- Loading bar fill
+local loadingBarFill = Instance.new("Frame")
+loadingBarFill.Size = UDim2.new(0, 0, 1, 0)
+loadingBarFill.BackgroundColor3 = Color3.fromRGB(255, 215, 0)
+loadingBarFill.BorderSizePixel = 0
+loadingBarFill.ZIndex = 12
+loadingBarFill.Parent = loadingBarBg
+
+-- Percentage text above bar
+local percentText = Instance.new("TextLabel")
+percentText.Size = UDim2.new(1, 0, 0.05, 0)
+percentText.Position = UDim2.new(0, 0, 0.45, 0) -- Just above loading bar
+percentText.BackgroundTransparency = 1
+percentText.Text = "Loading... 0%"
+percentText.TextColor3 = Color3.fromRGB(255, 215, 0)
+percentText.TextScaled = true
+percentText.Font = Enum.Font.Gotham
+percentText.ZIndex = 13
+percentText.Parent = mainFrame
+
+-- Discord link below loading bar
+local discord = Instance.new("TextLabel")
+discord.Size = UDim2.new(1, 0, 0.05, 0)
+discord.Position = UDim2.new(0, 0, 0.57, 0)
+discord.BackgroundTransparency = 1
+discord.Text = "Discord: https://discord.gg/darkscripts"
+discord.TextColor3 = Color3.fromRGB(255, 215, 0)
+discord.TextScaled = true
+discord.Font = Enum.Font.Gotham
+discord.ZIndex = 11
+discord.Parent = mainFrame
+
+-- Thank You message (hidden at start)
+local thankYou = Instance.new("TextLabel")
+thankYou.Size = UDim2.new(1, 0, 1, 0)
+thankYou.BackgroundTransparency = 1
+thankYou.Text = "Thank you for waiting, enjoy!"
+thankYou.TextColor3 = Color3.fromRGB(255, 215, 0)
+thankYou.TextScaled = true
+thankYou.Font = Enum.Font.GothamBold
+thankYou.ZIndex = 15
+thankYou.Visible = false
+thankYou.Parent = mainFrame
+
+-- Animate loading for 50 seconds
+local duration = 50
+local startTime = tick()
+
+while tick() - startTime < duration do
+	local progress = (tick() - startTime) / duration
+	loadingBarFill.Size = UDim2.new(progress, 0, 1, 0)
+	local percent = math.floor(progress * 100)
+	percentText.Text = "Loading... " .. percent .. "%"
+	wait()
+end
+
+-- Ensure full bar & 100%
+loadingBarFill.Size = UDim2.new(1, 0, 1, 0)
+percentText.Text = "Loading... 100%"
+
+-- Show Thank You message
+for _, child in pairs(mainFrame:GetChildren()) do
+	if child ~= thankYou then
+		child.Visible = false
+	end
+end
+thankYou.Visible = true
+
+-- Wait 3 seconds, then remove GUI
+wait(3)
+screenGui:Destroy()
